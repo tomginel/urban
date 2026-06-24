@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Presentation Script — The Invisible Urban Friction</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f6f9;
+    color: #1a1a2e;
+    line-height: 1.7;
+  }
+
+  /* HEADER */
+  .header {
+    background: #0a2342;
+    color: white;
+    padding: 36px 48px;
+  }
+  .header h1 {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .header .sub {
+    font-size: 14px;
+    color: #90caf9;
+    margin-bottom: 4px;
+  }
+  .header .authors {
+    font-size: 13px;
+    color: #bbdefb;
+    margin-top: 8px;
+  }
+
+  /* LAYOUT */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 24px 60px;
+  }
+
+  /* TIMING BAR */
+  .timing-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+  .timing-chip {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 12px;
+    color: #555;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .timing-chip .dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  /* SECTION CARD */
+  .section {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 24px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .section-number {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 14px;
+    color: white;
+    flex-shrink: 0;
+  }
+  .section-meta { flex: 1; }
+  .section-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0a2342;
+  }
+  .section-info {
+    font-size: 12px;
+    color: #888;
+    margin-top: 2px;
+  }
+  .timer-badge {
+    background: #f0f4fa;
+    color: #1565c0;
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .section-body {
+    padding: 20px 24px;
+  }
+
+  /* SPEECH BLOCK */
+  .speech {
+    background: #f8faff;
+    border-left: 4px solid #1565c0;
+    border-radius: 0 8px 8px 0;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    font-size: 15px;
+    line-height: 1.8;
+    color: #1a1a2e;
+  }
+  .speech p { margin-bottom: 10px; }
+  .speech p:last-child { margin-bottom: 0; }
+
+  /* STAGE DIRECTION */
+  .direction {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    background: #fff8e1;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #7c5c00;
+    margin-bottom: 10px;
+    font-style: italic;
+  }
+  .direction-icon { font-style: normal; flex-shrink: 0; }
+
+  /* INSIGHT DIVIDER */
+  .insight-divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 0 10px;
+  }
+  .insight-label {
+    background: #0a2342;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .insight-line {
+    flex: 1;
+    height: 1px;
+    background: #e0e0e0;
+  }
+
+  /* POLICY BOX */
+  .policy-box {
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+  }
+  .policy-box.p1 { background: #e3f2fd; border-left: 4px solid #1565c0; }
+  .policy-box.p2 { background: #e8f5e9; border-left: 4px solid #2e7d32; }
+  .policy-box.p3 { background: #fff8e1; border-left: 4px solid #f57f17; }
+  .policy-box .policy-title {
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+  .policy-box .policy-speech {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #333;
+  }
+
+  /* Q&A TABLE */
+  .qa-item {
+    border: 1px solid #e8e8e8;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  .qa-question {
+    background: #f0f4fa;
+    padding: 10px 16px;
+    font-weight: 600;
+    font-size: 14px;
+    color: #0a2342;
+  }
+  .qa-answer {
+    padding: 10px 16px;
+    font-size: 14px;
+    color: #333;
+    line-height: 1.6;
+  }
+
+  /* ROLES TABLE */
+  .roles-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .roles-table th {
+    background: #0a2342;
+    color: white;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+  }
+  .roles-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .roles-table tr:last-child td { border-bottom: none; }
+  .roles-table tr:nth-child(even) td { background: #f8faff; }
+
+  /* TIPS BOX */
+  .tips-box {
+    background: #e8f5e9;
+    border: 1px solid #c8e6c9;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+  }
+  .tips-box h3 {
+    font-size: 14px;
+    color: #2e7d32;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+  .tips-box ul {
+    padding-left: 18px;
+    font-size: 13px;
+    color: #333;
+  }
+  .tips-box li { margin-bottom: 5px; }
+
+  strong { color: #0a2342; }
+  em { color: #555; }
+
+  /* PRINT */
+  @media print {
+    body { background: white; }
+    .section { box-shadow: none; border: 1px solid #ddd; }
+    .header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="sub">Advanced Urban Analytics and Smart Cities — Final Assignment 2026</div>
+  <h1>🎤 Presentation Script: The Invisible Urban Friction</h1>
+  <div class="authors">Tom Ginel &nbsp;·&nbsp; Tomer Tasa &nbsp;·&nbsp; Idan Danenberg &nbsp;|&nbsp; Reichman University</div>
+</div>
+
+<div class="container">
+
+  <!-- TIMING OVERVIEW -->
+  <div class="timing-bar">
+    <div class="timing-chip"><span class="dot" style="background:#e53935"></span> Opening — 1.5 min</div>
+    <div class="timing-chip"><span class="dot" style="background:#1565c0"></span> Persona — 2 min</div>
+    <div class="timing-chip"><span class="dot" style="background:#2e7d32"></span> Data Analysis — 3.5 min</div>
+    <div class="timing-chip"><span class="dot" style="background:#f57f17"></span> Policy — 2.5 min</div>
+    <div class="timing-chip"><span class="dot" style="background:#6a1b9a"></span> Closing — 0.5 min</div>
+    <div class="timing-chip">⏱ Total: 10 min</div>
+  </div>
+
+  <!-- TIPS -->
+  <div class="tips-box">
+    <h3>📌 Before You Start</h3>
+    <ul>
+      <li>Stand <strong>beside</strong> the poster, not in front of it — the audience needs to see both you and the poster</li>
+      <li>Point to each element on the poster when you mention it</li>
+      <li>Speak slowly — 10 minutes is longer than it feels</li>
+      <li>Each presenter leads one section (see roles table at the bottom)</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 1: OPENING -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number" style="background:#e53935;">1</div>
+      <div class="section-meta">
+        <div class="section-title">Opening — Context & Motivation</div>
+        <div class="section-info">Presenter: Tom &nbsp;|&nbsp; No specific poster element</div>
+      </div>
+      <div class="timer-badge">⏱ 1.5 min</div>
+    </div>
+    <div class="section-body">
+      <div class="speech">
+        <p>"Tel Aviv is a city of 500,000 people. Between 25 and 30 percent of Israeli adults will experience a mental health episode at some point in their lives.</p>
+        <p>That's a lot of people navigating a dense, fast, noisy city — while managing PTSD, depression, or anxiety.</p>
+        <p>And yet, urban planning in Tel Aviv — its roads, its parks, its community centers, its transport routes — is designed with almost no awareness of this group.</p>
+        <p>After October 7th, 2023, depression rates among Israeli adults rose from 25.5 to 33.9 percent. Stress symptoms from 58 to 68 percent. In one year.</p>
+        <p>We decided to make this invisible population visible.</p>
+        <p>This is our project: <strong>The Invisible Urban Friction.</strong>"</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: PERSONA -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number" style="background:#1565c0;">2</div>
+      <div class="section-meta">
+        <div class="section-title">The Persona — The Joker</div>
+        <div class="section-info">Presenter: Tomer &nbsp;|&nbsp; Point to: Left column of poster</div>
+      </div>
+      <div class="timer-badge">⏱ 2 min</div>
+    </div>
+    <div class="section-body">
+      <div class="direction"><span class="direction-icon">👈</span> Point to the left column of the poster throughout this section</div>
+      <div class="speech">
+        <p>"We started in the midterm by creating a synthetic dataset of 102 Tel Aviv residents with diagnosed mental health conditions. From that dataset, we built a persona."</p>
+      </div>
+      <div class="direction"><span class="direction-icon">👈</span> Point to The Joker's photo</div>
+      <div class="speech">
+        <p>"Meet <strong>The Joker.</strong></p>
+        <p>He's 48. He lives in Shapira, South Tel Aviv. He works full-time as an NGO coordinator — meaningful work, but emotionally exhausting. He's been divorced for several years. And he's been living with PTSD for the past eight and a half years.</p>
+        <p>He gets his care through Clalit HMO. He attends CBT when he can.</p>
+        <p>But here's his daily reality:"</p>
+      </div>
+      <div class="direction"><span class="direction-icon">👈</span> Point to Key Frustrations box</div>
+      <div class="speech">
+        <p>"He waits <strong>three weeks</strong> for a non-emergency Clalit appointment. There is <strong>no drop-in mental health space</strong> anywhere in his neighborhood. His therapy co-pays consume <strong>8% of his monthly income.</strong> And he has <strong>never told anyone at work</strong> about his diagnosis.</p>
+        <p>The Joker is not defined by his diagnosis. He's defined by the friction the city creates for him — every single day."</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: DATA -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number" style="background:#2e7d32;">3</div>
+      <div class="section-meta">
+        <div class="section-title">AI Living Lab — Data Analysis</div>
+        <div class="section-info">Presenter: Idan &nbsp;|&nbsp; Point to: Center column of poster</div>
+      </div>
+      <div class="timer-badge">⏱ 3.5 min</div>
+    </div>
+    <div class="section-body">
+      <div class="direction"><span class="direction-icon">👈</span> Point to center column header</div>
+      <div class="speech">
+        <p>"Now, The Joker is not alone. Let's look at what the data says."</p>
+      </div>
+
+      <div class="insight-divider">
+        <span class="insight-label">INSIGHT 1</span>
+        <div class="insight-line"></div>
+      </div>
+      <div class="direction"><span class="direction-icon">👈</span> Point to the neighborhood bar chart</div>
+      <div class="speech">
+        <p>"<strong>Geographic concentration.</strong></p>
+        <p>28 percent of our entire cluster — 29 out of 102 residents — lives in Shapira. That's almost three times more than the next neighborhood.</p>
+        <p>And within Shapira, 59 percent are on Clalit — the HMO with the longest documented wait times. This is not a coincidence. It's a structural pattern: the highest concentration of need is in the neighborhood with the least mental health infrastructure."</p>
+      </div>
+
+      <div class="insight-divider">
+        <span class="insight-label">INSIGHT 2</span>
+        <div class="insight-line"></div>
+      </div>
+      <div class="direction"><span class="direction-icon">👈</span> Point to the employment pie chart</div>
+      <div class="speech">
+        <p>"<strong>The economic double bind.</strong></p>
+        <p>39 percent of our cluster is unemployed, part-time, or on disability. 20 of them — 20 percent — are simultaneously Clalit-dependent AND economically precarious.</p>
+        <p>Think about what that means. Their income is too low for private therapy. But they're reliant on a public HMO that makes them wait three weeks. There is no middle path. The city offers nothing between expensive private care and slow public access."</p>
+      </div>
+
+      <div class="insight-divider">
+        <span class="insight-label">INSIGHT 3</span>
+        <div class="insight-line"></div>
+      </div>
+      <div class="direction"><span class="direction-icon">👈</span> Point to the treatment type pie chart</div>
+      <div class="speech">
+        <p>"<strong>The treatment gap.</strong></p>
+        <p>41 percent of our cluster receives medication only. No therapy whatsoever. That's the single largest treatment category.</p>
+        <p>27 percent have a prior hospitalization. This tells us the system is reactive, not preventive. It waits for crisis. It doesn't invest in continuity.</p>
+        <p>The Joker wants to reduce his medication dependency through sustained CBT. The data shows he represents the majority — not the exception."</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4: POLICY -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number" style="background:#f57f17;">4</div>
+      <div class="section-meta">
+        <div class="section-title">Policy Recommendations</div>
+        <div class="section-info">Presenter: Tom &nbsp;|&nbsp; Point to: Right column of poster</div>
+      </div>
+      <div class="timer-badge">⏱ 2.5 min</div>
+    </div>
+    <div class="section-body">
+      <div class="direction"><span class="direction-icon">👈</span> Point to right column header</div>
+      <div class="speech">
+        <p>"Based on this analysis, we're proposing three policy interventions."</p>
+      </div>
+
+      <div class="policy-box p1">
+        <div class="policy-title">01 — Community Mental Health Drop-In Spaces</div>
+        <div class="direction" style="margin-bottom:8px;"><span class="direction-icon">👈</span> Point to Policy 1 box</div>
+        <div class="policy-speech">"The challenge: there are zero low-threshold mental health touchpoints in Shapira or Kerem HaTeimanim.<br><br>Our proposal: embed peer support and brief counselling inside existing municipal community centers. No new buildings. No new infrastructure. Just repurposing space that's already there."</div>
+      </div>
+
+      <div class="policy-box p2">
+        <div class="policy-title">02 — Green Urban Corridors in Southern Tel Aviv</div>
+        <div class="direction" style="margin-bottom:8px;"><span class="direction-icon">👈</span> Point to Policy 2 box</div>
+        <div class="policy-speech">"Research links reduced urban greenness to elevated anxiety. 41 percent of our cluster lives in low-greenspace areas. The Joker already avoids the noisy market — he walks quiet side streets.<br><br>Our proposal: designate pedestrian green corridors connecting southern neighborhoods to existing parks — with noise buffers, shade, and less commercial density. Mental health intervention through urban design."</div>
+      </div>
+
+      <div class="policy-box p3">
+        <div class="policy-title">03 — Co-Pay Cap for Public HMO Mental Health Patients</div>
+        <div class="direction" style="margin-bottom:8px;"><span class="direction-icon">👈</span> Point to Policy 3 box</div>
+        <div class="policy-speech">"Therapy costs 8 percent of The Joker's income. 41 percent of the cluster is on medication only — not by clinical choice, but because they can't afford anything else.<br><br>Our proposal: cap mental health co-pays at 3 percent of household income for Clalit and Leumit patients below the median income threshold. This shifts the system from reactive to preventive."</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5: CLOSING -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number" style="background:#6a1b9a;">5</div>
+      <div class="section-meta">
+        <div class="section-title">Closing</div>
+        <div class="section-info">All presenters — one sentence each</div>
+      </div>
+      <div class="timer-badge">⏱ 0.5 min</div>
+    </div>
+    <div class="section-body">
+      <div class="speech">
+        <p>"The Joker navigates this city every day. He finds ways to manage — quiet routes, a weekly yoga class, a small social circle that keeps him grounded.</p>
+        <p>But the city doesn't help him. It just doesn't get in his way enough to break him.</p>
+        <p>Our argument is simple: <strong>urban planning is mental health policy.</strong> Every noisy street, every sparse neighborhood, every three-week wait — these are design decisions. And they can be made differently.</p>
+        <p>Thank you."</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q&A -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number" style="background:#455a64;">Q</div>
+      <div class="section-meta">
+        <div class="section-title">Possible Q&A Questions</div>
+        <div class="section-info">Prepare these answers in advance</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="qa-item">
+        <div class="qa-question">❓ Why did you choose this cluster specifically?</div>
+        <div class="qa-answer">Because it sits at the intersection of high social need and low municipal visibility — exactly the gap this course is designed to expose. After October 7th, this became even more urgent.</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-question">❓ How did you create the dataset?</div>
+        <div class="qa-answer">We used the course's AI Living Lab to generate 102 synthetic residents with 19 variables each — demographic, clinical, and socioeconomic — based on published Israeli health statistics and academic literature.</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-question">❓ Where does the 8% of income figure come from?</div>
+        <div class="qa-answer">It's embedded in The Joker's persona profile, calibrated against average Clalit co-pay costs for mental health treatment relative to median income in Shapira neighborhood.</div>
+      </div>
+      <div class="qa-item">
+        <div class="qa-question">❓ Are these policy recommendations realistic?</div>
+        <div class="qa-answer">Policies 1 and 2 rely on existing infrastructure — no large new budget. Policy 3 uses the existing national mental health insurance framework and could be funded through a small municipal levy.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROLES TABLE -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-number" style="background:#0a2342;">👥</div>
+      <div class="section-meta">
+        <div class="section-title">Suggested Roles</div>
+      </div>
+    </div>
+    <div class="section-body">
+      <table class="roles-table">
+        <thead>
+          <tr>
+            <th>Section</th>
+            <th>Presenter</th>
+            <th>Time</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Opening — Context & October 7</td><td>Tom Ginel</td><td>1.5 min</td></tr>
+          <tr><td>The Joker — Persona</td><td>Tomer Tasa</td><td>2 min</td></tr>
+          <tr><td>AI Living Lab — 3 Insights</td><td>Idan Danenberg</td><td>3.5 min</td></tr>
+          <tr><td>Policy Recommendations</td><td>Tom Ginel</td><td>2.5 min</td></tr>
+          <tr><td>Closing (one sentence each)</td><td>All three</td><td>0.5 min</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
